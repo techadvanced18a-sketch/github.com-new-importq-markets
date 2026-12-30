@@ -117,7 +117,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0}
   <input id="user" placeholder="الاسم" autocomplete="username" required>
   <input type="password" placeholder="كلمة المرور" autocomplete="current-password" minlength="4" required>
   <button class="btn">دخول</button>
-  <small>نسخة تجريبية للعرض</small>
+  <small>نسخة تجريبية للعرض (إصدار 3)</small>
 </form>
 <div id="progress"></div>
 <header><div class="wrap">
@@ -493,13 +493,9 @@ new MutationObserver(() => { calc(); scene(); $('#won').textContent = ''; }).obs
 // شاشة البداية ثم تسجيل الدخول (تجريبي: لا تُحفظ كلمة المرور)
 (() => {
   const splash = document.getElementById('splash'), login = document.getElementById('login');
-  let user = null;
-  try { user = localStorage.getItem('user'); } catch {}
-  if (user) login.classList.add('gone');
   setTimeout(() => splash.classList.add('gone'), 2200);
   login.onsubmit = e => {
     e.preventDefault();
-    try { localStorage.setItem('user', document.getElementById('user').value); } catch {}
     login.classList.add('gone');
   };
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
