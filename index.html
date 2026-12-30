@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسواق كيو | Q Markets - العروض الأسبوعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #6CB33F;
+            --dark-green: #2B6A30;
+            --logo-yellow: #FFD200;
+            --logo-red: #E31E24;
+            --bg-white: #FFFFFF;
+            --text-dark: #1E1E1E;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--bg-white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 5px;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 4px;
+        }
+
+        /* Logo Style (Like Alraya) */
+        .logo-badge {
+            background-color: var(--logo-yellow);
+            padding: 6px 14px 10px;
+            border-radius: 8px;
+            transform: rotate(-4deg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            border-bottom: 6px solid var(--logo-red);
+        }
+
+        .logo-badge .ar-name {
+            display: block;
+            color: var(--logo-red);
+            font-weight: 800;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .logo-badge .en-name {
+            display: block;
+            color: var(--dark-green);
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .logo-badge.large {
+            padding: 14px 28px 18px;
+            border-bottom-width: 14px;
+            border-radius: 14px;
+            transform: rotate(-6deg);
+            margin-bottom: 20px;
+        }
+
+        .logo-badge.large .ar-name {
+            font-size: 42px;
+        }
+
+        .logo-badge.large .en-name {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        /* Side Drawer Menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 340px;
+            height: 100vh;
+            background-color: var(--bg-white);
+            z-index: 1000;
+            padding: 25px 20px;
+            transition: right 0.35s ease;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        [dir="ltr"] .side-menu {
+            right: auto;
+            left: -100%;
+            transition: left 0.35s ease;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        [dir="ltr"] .side-menu.open {
+            left: 0;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            display: none;
+        }
+
+        .menu-overlay.open {
+            display: block;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 32px;
+            color: var(--primary-green);
+            align-self: flex-start;
+            cursor: pointer;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .menu-links a {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .menu-links a.active,
+        .menu-links a:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero-wrapper {
+            background-color: var(--primary-green);
+            padding-bottom: 50px;
+            position: relative;
+        }
+
+        .hero-image-container {
+            width: 100%;
+            height: 290px;
+            overflow: hidden;
+            border-bottom-left-radius: 40% 25px;
+            border-bottom-right-radius: 40% 25px;
+            background: #e8f5e0;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            padding: 35px 25px 20px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Offers Flyer Card */
+        .offers-section {
+            padding: 10px 18px 40px;
+            text-align: center;
+        }
+
+        .flyer-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 15px;
+            max-width: 500px;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            border: 4px solid #fff;
+        }
+
+        .flyer-header {
+            background: linear-gradient(135deg, #fff5d6, #ffffff);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px dashed var(--logo-red);
+        }
+
+        .flyer-header h2 {
+            color: var(--logo-red);
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .flyer-header span {
+            display: inline-block;
+            background: var(--primary-green);
+            color: #fff;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .product-item {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 8px;
+            position: relative;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--logo-red);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+
+        .product-emoji {
+            font-size: 42px;
+            margin: 10px 0 6px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            color: var(--logo-red);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .product-old-price {
+            color: #888;
+            font-size: 13px;
+            text-decoration: line-through;
+            margin-right: 6px;
+        }
+
+        .weekly-btn {
+            display: inline-block;
+            background-color: var(--bg-white);
+            color: var(--dark-green);
+            font-size: 24px;
+            font-weight: 800;
+            padding: 14px 42px;
+            border-radius: 40px;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-white);
+            padding: 50px 25px 0;
+            text-align: center;
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            max-width: 700px;
+            margin: 25px auto 35px;
+        }
+
+        @media (min-width: 600px) {
+            .footer-columns {
+                flex-direction: row;
+                justify-content: space-around;
+                text-align: right;
+            }
+            [dir="ltr"] .footer-columns {
+                text-align: left;
+            }
+        }
+
+        .footer-col h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .footer-col a {
+            display: block;
+            color: #444;
+            text-decoration: none;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-green);
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0 25px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 800;
+            margin: 0 6px;
+            font-size: 16px;
+        }
+
+        .legal-links {
+            border-top: 1px solid #eee;
+            padding: 18px 10px 25px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .legal-links a {
+            color: #444;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: 600;
+        }
+
+        /* Geometric Green Pattern Strip at bottom */
+        .pattern-footer {
+            height: 65px;
+            width: 100%;
+            background-color: #f8fbf6;
+            background-image: 
+                linear-gradient(30deg, #b8e09e 12%, transparent 12.5%, transparent 87%, #b8e09e 87.5%, #b8e09e),
+                linear-gradient(150deg, #b8e09e 12%, transparent 12.5%, transparent 87%, #b8e09e 87.5%, #b8e09e),
+                linear-gradient(30deg, #b8e09e 12%, transparent 12.5%, transparent 87%, #b8e09e 87.5%, #b8e09e),
+                linear-gradient(150deg, #b8e09e 12%, transparent 12.5%, transparent 87%, #b8e09e 87.5%, #b8e09e);
+            background-size: 40px 70px;
+            background-position: 0 0, 0 0, 20px 35px, 20px 35px;
+            opacity: 0.65;
+        }
+
+        /* Floating Language Button */
+        .lang-fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--dark-green);
+            color: var(--text-light);
+            border: 3px solid #fff;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            z-index: 900;
+        }
+
+        [dir="ltr"] .lang-fab {
+            left: auto;
+            right: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Side Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+    <!-- Side Drawer Menu -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-btn" onclick="toggleMenu()">✕</button>
+        <div class="menu-links">
+            <a href="#home" data-ar="الصفحة الرئيسية" data-en="Home" onclick="toggleMenu()">الصفحة الرئيسية</a>
+            <a href="#about" data-ar="نبذة عنا" data-en="About Us" onclick="toggleMenu()">نبذة عنا</a>
+            <a href="#news" data-ar="أخبارنا" data-en="Our News" onclick="toggleMenu()">أخبارنا</a>
+            <a href="#contact" data-ar="تواصل معنا" data-en="Contact Us" onclick="toggleMenu()">تواصل معنا</a>
+            <a href="#offers" class="active" data-ar="العروض" data-en="Offers" onclick="toggleMenu()">العروض</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="#home" class="logo-badge">
+            <span class="ar-name">كيو</span>
+            <span class="en-name">Q MARKETS</span>
+        </a>
+    </header>
+
+    <!-- Hero & Offers Section -->
+    <section class="hero-wrapper">
+        <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" alt="أسواق كيو">
+        </div>
+
+        <div class="hero-content">
+            <h1 data-ar="اكتشف عروضنا" data-en="Discover Our Offers">اكتشف عروضنا</h1>
+            <p data-ar="مع أسعارنا المخفضة يومياً وعروضنا الأسبوعية في جميع الفروع، ستكسب المزيد من النقاط وتوفر أكثر عند كل عملية شراء"
+               data-en="With our daily low prices and weekly offers across all branches, you earn more points and save more on every purchase.">
+               مع أسعارنا المخفضة يومياً وعروضنا الأسبوعية في جميع الفروع، ستكسب المزيد من النقاط وتوفر أكثر عند كل عملية شراء
+            </p>
+        </div>
+
+        <!-- Weekly Offers Card -->
+        <div class="offers-section" id="offers">
+            <div class="flyer-card">
+                <div class="flyer-header">
+                    <h2 data-ar="عروض أسواق كيو 2027" data-en="Q Markets Offers 2027">عروض أسواق كيو 2027</h2>
+                    <span data-ar="أقوى التخفيضات الأسبوعية" data-en="Top Weekly Deals">أقوى التخفيضات الأسبوعية</span>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-item">
+                        <div class="discount-badge">-34%</div>
+                        <div class="product-emoji">🛢️</div>
+                        <div class="product-title" data-ar="زيت طبخ 1.5 لتر" data-en="Cooking Oil 1.5L">زيت طبخ 1.5 لتر</div>
+                        <div>
+                            <span class="product-price">14.95 ر.س</span>
+                            <span class="product-old-price">22.50</span>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="discount-badge">-42%</div>
+                        <div class="product-emoji">🥛</div>
+                        <div class="product-title" data-ar="حليب مجفف 1.8 كجم" data-en="Milk Powder 1.8kg">حليب مجفف 1.8 كجم</div>
+                        <div>
+                            <span class="product-price">42.50 ر.س</span>
+                            <span class="product-old-price">73.00</span>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="discount-badge">-32%</div>
+                        <div class="product-emoji">🍚</div>
+                        <div class="product-title" data-ar="أرز بسمتي 5 كجم" data-en="Basmati Rice 5kg">أرز بسمتي 5 كجم</div>
+                        <div>
+                            <span class="product-price">24.95 ر.س</span>
+                            <span class="product-old-price">36.95</span>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="discount-badge">-25%</div>
+                        <div class="product-emoji">🍎</div>
+                        <div class="product-title" data-ar="تفاح طازج 1 كجم" data-en="Fresh Apples 1kg">تفاح طازج 1 كجم</div>
+                        <div>
+                            <span class="product-price">5.95 ر.س</span>
+                            <span class="product-old-price">7.95</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="weekly-btn" onclick="alert(document.documentElement.lang === 'ar' ? 'يتم تحديث العروض كل أربعاء في جميع فروع أسواق كيو!' : 'Offers are updated every Wednesday at all Q Markets branches!')"
+                    data-ar="العروض الأسبوعية" data-en="Weekly Offers">
+                العروض الأسبوعية
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="logo-badge large">
+            <span class="ar-name">كيو</span>
+            <span class="en-name">Q MARKETS</span>
+        </div>
+
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h3 data-ar="أسواق كيو" data-en="Q Markets">أسواق كيو</h3>
+                <a href="#about" data-ar="نبذة عنا" data-en="About Us">نبذة عنا</a>
+                <a href="#news" id="news" data-ar="أخبارنا" data-en="Our News">أخبارنا</a>
+                <a href="#contact" data-ar="محدد المتاجر" data-en="Store Locator">محدد المتاجر</a>
+            </div>
+
+            <div class="footer-col" id="contact">
+                <h3 data-ar="للاستفسارات" data-en="Inquiries">للاستفسارات</h3>
+                <a href="#contact" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+                <a href="#contact" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+            </div>
+        </div>
+
+        <div class="social-row">
+            <span data-ar="ابق على تواصل" data-en="Stay Connected">ابق على تواصل</span>
+            <div class="social-icons">
+                <a href="#">IG</a>
+                <a href="#">FB</a>
+                <a href="#">X</a>
+            </div>
+        </div>
+
+        <div class="legal-links">
+            <a href="#" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a> |
+            <a href="#" data-ar="الشروط والأحكام" data-en="Terms & Conditions">الشروط والأحكام</a>
+            <p style="margin-top: 8px;" data-ar="© 2026 أسواق كيو • جميع الحقوق محفوظة" data-en="© 2026 Q Markets • All rights reserved">
+                © 2026 أسواق كيو • جميع الحقوق محفوظة
+            </p>
+        </div>
+
+        <div class="pattern-footer"></div>
+    </footer>
+
+    <!-- Floating Language Switcher -->
+    <button class="lang-fab" id="langBtn" onclick="toggleLanguage()">Ar</button>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('open');
+            document.getElementById('menuOverlay').classList.toggle('open');
+        }
+
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const btn = document.getElementById('langBtn');
+            const isAr = html.lang === 'ar';
+
+            html.lang = isAr ? 'en' : 'ar';
+            html.dir = isAr ? 'ltr' : 'rtl';
+            btn.textContent = isAr ? 'En' : 'Ar';
+
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = isAr ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+            });
+        }
+    </script>
+</body>
+</html>
