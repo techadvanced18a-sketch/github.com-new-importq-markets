@@ -1,851 +1,227 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الراية | تسوّق أسهل وعروض أكثر</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-mint: #E8F4F5;
-            --teal: #1E8894;
-            --teal-dark: #136B75;
-            --footer-bg: #156A74;
-            --card-bg: #FFFFFF;
-            --text-dark: #163A40;
-            --text-muted: #3A5E64;
-            --accent-orange: #FF6B2B;
-            --accent-gold: #FFC82C;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-mint);
-            color: var(--text-dark);
-            overflow-x: hidden;
-            line-height: 1.7;
-        }
-
-        .container {
-            max-width: 540px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header / Top Bar */
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px 20px 10px;
-            max-width: 540px;
-            margin: 0 auto;
-        }
-
-        .lang-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #C8E1E4;
-            color: var(--text-dark);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .lang-btn:hover {
-            background: #fff;
-        }
-
-        /* Brand Logo (Same style & colors as video, name: الراية) */
-        .brand-logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            user-select: none;
-        }
-
-        .brand-word {
-            font-weight: 900;
-            font-size: 34px;
-            line-height: 1;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #27A69A 0%, #1E8894 45%, #4A6CF7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-        }
-
-        .brand-word.lg {
-            font-size: 54px;
-        }
-
-        .brand-word.light {
-            background: none;
-            -webkit-text-fill-color: #FFFFFF;
-            color: #FFFFFF;
-        }
-
-        .brand-sparkles {
-            display: inline-flex;
-            flex-direction: column;
-            gap: 2px;
-            color: #27A69A;
-            font-size: 14px;
-            line-height: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 16px 0 28px;
-        }
-
-        .hero-logo-wrap {
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-size: 34px;
-            font-weight: 900;
-            color: var(--teal-dark);
-            line-height: 1.25;
-            margin-bottom: 14px;
-        }
-
-        .hero p {
-            font-size: 15.5px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(180deg, #2598A5 0%, #16727C 100%);
-            color: #FFFFFF;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 16px;
-            padding: 13px 34px;
-            border-radius: 14px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(19, 107, 117, 0.25);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(19, 107, 117, 0.32);
-        }
-
-        /* Category Pills */
-        .category-pills {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 22px 0 18px;
-        }
-
-        .pill {
-            background: #FFFFFF;
-            border: 1px solid #D4E8EA;
-            border-radius: 16px;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-dark);
-            box-shadow: 0 4px 12px rgba(22, 58, 64, 0.05);
-        }
-
-        /* Phone Mockup */
-        .phone-frame {
-            background: #101820;
-            border-radius: 38px;
-            padding: 11px;
-            box-shadow: 0 22px 45px rgba(16, 24, 32, 0.22);
-            max-width: 330px;
-            margin: 0 auto;
-        }
-
-        .phone-screen {
-            background: #F7FAFB;
-            border-radius: 29px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .phone-notch {
-            width: 110px;
-            height: 20px;
-            background: #101820;
-            border-bottom-left-radius: 14px;
-            border-bottom-right-radius: 14px;
-            margin: 0 auto 6px;
-        }
-
-        .phone-top {
-            padding: 4px 12px 10px;
-            background: #FFFFFF;
-            border-bottom: 1px solid #EEF2F3;
-        }
-
-        .phone-search {
-            background: #F1F5F6;
-            border-radius: 12px;
-            padding: 8px 12px;
-            font-size: 12px;
-            color: #5A7378;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .phone-body {
-            padding: 12px;
-            text-align: right;
-        }
-
-        [dir="ltr"] .phone-body {
-            text-align: left;
-        }
-
-        .deal-banner {
-            background: #FFFFFF;
-            border-radius: 14px;
-            padding: 10px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            border: 1px solid #E5EEF0;
-            margin-bottom: 10px;
-        }
-
-        .deal-thumb {
-            width: 58px;
-            height: 58px;
-            border-radius: 10px;
-            background: #E8F4F5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            flex-shrink: 0;
-        }
-
-        .deal-title {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-dark);
-        }
-
-        .deal-price {
-            font-size: 13px;
-            font-weight: 900;
-            color: var(--teal-dark);
-            margin-top: 2px;
-        }
-
-        .add-btn {
-            margin-top: 6px;
-            background: var(--teal);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 4px 10px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .hot-box {
-            background: linear-gradient(135deg, #FF7A1A 0%, #FF4D00 100%);
-            color: #fff;
-            border-radius: 14px;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .hot-box h4 {
-            font-size: 15px;
-            font-weight: 900;
-        }
-
-        .hot-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .hot-mini {
-            background: rgba(255,255,255,0.18);
-            border-radius: 10px;
-            padding: 6px 4px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        /* Section Blocks */
-        .section-block {
-            padding: 36px 0;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 30px;
-            font-weight: 900;
-            color: var(--teal-dark);
-            margin-bottom: 10px;
-        }
-
-        .section-sub {
-            font-size: 15px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        /* Feature Cards */
-        .features-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            text-align: right;
-        }
-
-        [dir="ltr"] .features-list {
-            text-align: left;
-        }
-
-        .feature-card {
-            background: #FFFFFF;
-            border-radius: 20px;
-            padding: 20px;
-            border: 1px solid #D5E8EA;
-            box-shadow: 0 8px 20px rgba(22, 58, 64, 0.05);
-        }
-
-        .feature-card h3 {
-            font-size: 19px;
-            font-weight: 800;
-            color: var(--teal-dark);
-            margin-bottom: 6px;
-        }
-
-        .feature-card p {
-            font-size: 14.5px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* AI Showcase */
-        .ai-phones {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .ai-phones .phone-frame {
-            max-width: 100%;
-            border-radius: 28px;
-            padding: 7px;
-        }
-
-        .ai-phones .phone-screen {
-            border-radius: 22px;
-            padding: 12px 10px;
-            min-height: 230px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .chat-bubble {
-            background: #FFFFFF;
-            border: 1px solid #DCECEF;
-            border-radius: 12px;
-            padding: 8px 10px;
-            font-size: 11.5px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            text-align: right;
-        }
-
-        .chat-item {
-            background: #FFFFFF;
-            border-radius: 10px;
-            padding: 7px 8px;
-            font-size: 11px;
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            font-weight: 700;
-        }
-
-        /* FAQ Accordion */
-        .faq-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            text-align: right;
-        }
-
-        [dir="ltr"] .faq-list {
-            text-align: left;
-        }
-
-        .faq-item {
-            background: var(--teal);
-            color: #FFFFFF;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .faq-trigger {
-            width: 100%;
-            background: none;
-            border: none;
-            color: #FFFFFF;
-            padding: 16px 18px;
-            font-size: 15.5px;
-            font-weight: 800;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            text-align: inherit;
-        }
-
-        .faq-panel {
-            display: none;
-            background: #FFFFFF;
-            color: var(--text-dark);
-            padding: 14px 18px;
-            font-size: 14.5px;
-            font-weight: 600;
-            border-top: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .faq-item.open .faq-panel {
-            display: block;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--footer-bg);
-            color: #FFFFFF;
-            padding: 42px 20px 26px;
-            margin-top: 24px;
-        }
-
-        .footer-inner {
-            max-width: 540px;
-            margin: 0 auto;
-        }
-
-        .footer-desc {
-            font-size: 15px;
-            font-weight: 600;
-            color: #E2F2F4;
-            margin: 14px 0 22px;
-        }
-
-        .footer-cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin: 26px 0 28px;
-        }
-
-        .footer-cols h4 {
-            font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .footer-cols a {
-            display: block;
-            color: #D7ECEE;
-            text-decoration: none;
-            font-size: 14px;
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-
-        .copyright {
-            border-top: 1px solid rgba(255,255,255,0.18);
-            padding-top: 16px;
-            text-align: center;
-            font-size: 13px;
-            color: #CBE3E6;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الراية | تسوّق أسهل وعروض أكثر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8F4F5;--teal:#1E8894;--head:#136B75;--text:#163A40;--muted:#3A5E64;--card:#fff;--line:#D5E8EA;--orange:#FF6B2B}
+.dark{--bg:#0F2226;--head:#63CBD6;--text:#E6F4F5;--muted:#A9C8CC;--card:#18343A;--line:#28494F}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.7;overflow-x:clip;transition:background .3s,color .3s}
+.wrap{max-width:540px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+header .wrap{display:flex;align-items:center;gap:8px;padding-block:12px}
+header .logo{margin-inline-end:auto;text-decoration:none}
+.logo{display:inline-block;font-weight:900;font-size:34px;line-height:1.3;background:linear-gradient(135deg,#27A69A,#1E8894 45%,#4A6CF7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg{font-size:54px}
+.small{background:var(--card);border:1px solid var(--line);color:var(--text);padding:6px 14px;border-radius:99px;font-weight:700;cursor:pointer}
+section{text-align:center;padding:30px 0}
+h1{font-size:34px;font-weight:900;color:var(--head);line-height:1.35;margin:10px 0 14px}
+h2{font-size:30px;font-weight:900;color:var(--head);margin-bottom:10px}
+.sub{font-size:15px;color:var(--muted);font-weight:600;margin-bottom:22px}
+.btn{display:inline-block;background:linear-gradient(#2598A5,#16727C);color:#fff;text-decoration:none;font-weight:800;padding:13px 34px;border-radius:14px;box-shadow:0 8px 20px #136b7540;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.pill,.card,.bubble,.item{background:var(--card);border:1px solid var(--line)}
+.pill{border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:700}
+.phone{background:#101820;border-radius:36px;padding:10px;max-width:330px;margin:0 auto;box-shadow:0 22px 45px #10182038}
+.screen{background:var(--bg);border-radius:27px;padding:14px 12px;text-align:start}
+.screen>*{margin-bottom:10px}
+.card{border-radius:16px;padding:18px;text-align:start}
+.deal{display:flex;gap:10px;align-items:center;padding:10px;font-size:12px;font-weight:800}
+.deal i{font-size:30px;font-style:normal}
+.add{display:block;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
+.hot{background:linear-gradient(135deg,#FF7A1A,#FF4D00);color:#fff;border-radius:14px;padding:12px;text-align:center}
+.hot div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.hot button{background:#fff3;color:#fff;border:0;border-radius:10px;padding:8px 2px;font-weight:700;cursor:pointer}
+.list{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.card h3{font-size:19px;color:var(--head)}
+.card p{font-size:14.5px;color:var(--muted);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.two .phone{width:100%;border-radius:28px;padding:7px}
+.two .screen{height:100%;min-height:230px;border-radius:22px}
+.bubble,.item{border-radius:10px;padding:7px 8px;font-size:11.5px;font-weight:700;transition:.4s}
+.item{display:flex;justify-content:space-between}
+.wait{opacity:0;transform:translateY(10px)}
+.faq{background:var(--teal);border-radius:16px;overflow:hidden;text-align:start}
+.faq button{width:100%;background:none;border:0;color:#fff;padding:15px 18px;font-size:15.5px;font-weight:800;display:flex;justify-content:space-between;gap:10px;text-align:start;cursor:pointer}
+.faq p{background:var(--card);max-height:0;overflow:hidden;visibility:hidden;padding:0 18px;font-weight:600;font-size:14.5px;transition:.35s}
+.faq.open p{max-height:300px;visibility:visible;padding:14px 18px}
+.faq.open button b{transform:rotate(45deg)}
+footer{background:#156A74;color:#fff;padding:36px 0 90px}
+footer a{color:#D7ECEE;display:block;text-decoration:none;font-weight:600}
+footer .btn{display:inline-block;background:#fff;color:#156A74}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0}
+#progress{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:var(--orange);z-index:30}
+.fab{position:fixed;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#136B75;color:#fff;font-size:21px;cursor:pointer;z-index:25;box-shadow:0 8px 20px #0004;transition:.2s}
+#cart{inset-inline-end:18px}#up{inset-inline-start:18px}
+.fab.off{opacity:0;visibility:hidden}
+#cart b{position:absolute;top:-6px;inset-inline-end:-4px;min-width:22px;border-radius:99px;background:var(--orange);font-size:12px}
+#toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#101820;color:#fff;padding:8px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:40}
+#toast.show{opacity:1}
+:focus-visible{outline:3px solid #FFC82C}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div id="progress"></div>
+<header><div class="wrap">
+  <a href="#" class="logo" data-en="Alraya">الراية</a>
+  <button class="small" id="theme" aria-label="الوضع الليلي">🌙</button>
+  <button class="small" id="lang">🌐 En</button>
+</div></header>
 
-    <div class="topbar">
-        <a href="#top" class="brand-logo" id="top">
-            <span class="brand-word" data-ar="الراية" data-en="Alraya">الراية</span>
-            <span class="brand-sparkles">✦</span>
-        </a>
-        <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 En</button>
+<main class="wrap">
+<section>
+  <span class="logo lg" data-en="Alraya">الراية</span>
+  <h1 data-en="Make shopping easier... and deals bigger! 🔥">خلّي تسوّقك أسهل... وعروضك أكثر! 🔥</h1>
+  <p class="sub" data-en="Lower prices, curated selections and 1+1 free deals in a simple experience.">مع الراية تحصل على أقل الأسعار، تشكيلات مختارة، وعروض ١+١ مجاناً — كل هذا بتجربة واضحة وسهلة بدون أي تعقيد.</p>
+  <a href="#download" class="btn" data-en="Download the App">تحميل التطبيق</a>
+  <div class="pills">
+    <div class="pill" data-en="🧴 Skincare!">🧴 منتجات العناية بالبشرة!</div>
+    <div class="pill" data-en="🧺 All the fruit you need!">🧺 كل الفواكه اللي تحتاجها!</div>
+  </div>
+  <div class="phone"><div class="screen">
+    <div class="card deal" data-en="🔍 Search in Alraya 🇸🇦">🔍 ابحث في الراية 🇸🇦</div>
+    <div class="card deal"><i>🌾</i><div>
+      <div data-en="Rice + Free Cooking Oil">أرز التفاحة + زيت الفخامة مجاناً</div>
+      <div data-en="29.95 SAR">29.95 ر.س</div>
+      <button class="add" data-en="Add to cart +">أضف للسلة +</button>
+    </div></div>
+    <div class="hot">
+      <b data-en="Prices you only find at Alraya! 🔥">أسعار ما تلاقيها إلا في الراية! 🔥</b>
+      <div><button class="add-hot">🧀 10 ر.س</button><button class="add-hot">🍨 6 ر.س</button><button class="add-hot">🥤 11.95 ر.س</button></div>
     </div>
+  </div></div>
+</section>
 
-    <main class="container">
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-logo-wrap">
-                <span class="brand-word lg" data-ar="الراية" data-en="Alraya">الراية</span>
-            </div>
-            <h1 data-ar="خلّي تسوّقك أسهل... وعروضك أكثر! 🔥" data-en="Make shopping easier... and deals bigger! 🔥">
-                خلّي تسوّقك أسهل... وعروضك أكثر! 🔥
-            </h1>
-            <p data-ar="مع الراية تحصل على أقل الأسعار، تشكيلات مختارة، وعروض ١+١ مجاناً — كل هذا بتجربة واضحة وسهلة بدون أي تعقيد."
-               data-en="With Alraya you get lower prices, curated selections, and 1+1 free deals — all in a clear, simple experience.">
-                مع الراية تحصل على أقل الأسعار، تشكيلات مختارة، وعروض ١+١ مجاناً — كل هذا بتجربة واضحة وسهلة بدون أي تعقيد.
-            </p>
-            <a href="#download" class="btn-primary" data-ar="تحميل التطبيق" data-en="Download the App">تحميل التطبيق</a>
+<section>
+  <div class="list">
+    <div class="card"><h3 data-en="1+1 Free Deals 🎁">عروض ١+١ مجاناً 🎁</h3><p data-en="The best daily deals and discounts in one place.">اكتشف أفضل العروض المتاحة على المنتجات اليومية، من ١+١ مجاناً إلى الخصومات الواضحة، وكلها في مكان واحد.</p></div>
+    <div class="card"><h3 data-en="Simple Search 🔍">بحث وتصفّح بسيط 🔍</h3><p data-en="Find any product quickly with a clean interface.">ابحث عن أي منتج بسرعة، أو تصفّح الأقسام بسهولة بفضل واجهة واضحة تساعدك توصل للي تبيه بدون تعقيد.</p></div>
+    <div class="card"><h3 data-en="Lowest Prices 💸">أقل الأسعار 💸</h3><p data-en="Spot the lowest prices clearly and decide faster.">وفّر وقتك وشوف المنتجات اللي تقدّم أقل سعر بكل وضوح، مع عرض الحجم والسعر بطريقة تساعدك تختار بسرعة.</p></div>
+    <div class="card"><h3 data-en="Smart Picks ✨">اقتراحات تناسبك ✨</h3><p data-en="Recommendations so you can shop with confidence.">نقترح لك منتجات تناسب ذوقك واحتياجك، عشان تختار أسرع وبكل ثقة — بدون لف ودوران.</p></div>
+  </div>
+  <a href="#download" class="btn" data-en="Download the App">تحميل التطبيق</a>
+</section>
 
-            <div class="category-pills">
-                <div class="pill">🧴 <span data-ar="منتجات العناية بالبشرة!" data-en="Skincare!">منتجات العناية بالبشرة!</span></div>
-                <div class="pill">🧺 <span data-ar="كل الفواكه اللي تحتاجها!" data-en="All the fruit you need!">كل الفواكه اللي تحتاجها!</span></div>
-            </div>
+<section>
+  <h2 data-en="✨ Alraya Understands You ✨">✨ الراية يفهمك ✨</h2>
+  <p class="sub" data-en="Alraya AI understands your needs, suggests products and simplifies shopping.">ذكاء الراية هو المساعد الذي يفهم احتياجاتك فوراً، يقترح المنتجات، ويبسّط تجربة التسوّق بالكامل.</p>
+  <div class="two" id="demo">
+    <div class="phone"><div class="screen">
+      <div class="bubble" data-en="Lower price, more value">سعر أقل، قيمة أكثر</div>
+      <div class="bubble" data-en="Welcome, how can I help?">أهلاً بك، كيف أقدر أساعدك؟</div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <div class="bubble" data-en="Quick chicken kabsa">وصفة كبسة دجاج سريعة ولذيذة</div>
+      <div class="item"><span data-en="🍚 Rice">🍚 أرز بسمتي</span><span>46.80</span></div>
+      <div class="item"><span data-en="🌿 Spices">🌿 بهارات كبسة</span><span>5.80</span></div>
+      <div class="item"><span data-en="🍗 Chicken">🍗 دجاج</span><span>14.80</span></div>
+    </div></div>
+  </div>
+</section>
 
-            <!-- Phone Preview -->
-            <div class="phone-frame">
-                <div class="phone-screen">
-                    <div class="phone-notch"></div>
-                    <div class="phone-top">
-                        <div class="phone-search">
-                            <span data-ar="ابحث في الراية" data-en="Search in Alraya">ابحث في الراية</span>
-                            <span>🇸🇦</span>
-                        </div>
-                    </div>
-                    <div class="phone-body">
-                        <div class="deal-banner">
-                            <div class="deal-thumb">🌾</div>
-                            <div>
-                                <div class="deal-title" data-ar="أرز التفاحة + زيت الفخامة مجاناً" data-en="Rice + Free Cooking Oil">أرز التفاحة + زيت الفخامة مجاناً</div>
-                                <div class="deal-price">29.95 ر.س</div>
-                                <button class="add-btn" onclick="addToCart(this)" data-ar="أضاف للسلة +" data-en="Add to cart +">أضاف للسلة +</button>
-                            </div>
-                        </div>
-                        <div class="hot-box">
-                            <h4 data-ar="أسعار ما تلاقيها إلا في الراية! 🔥" data-en="Prices you only find at Alraya! 🔥">أسعار ما تلاقيها إلا في الراية! 🔥</h4>
-                            <div class="hot-mini-grid">
-                                <div class="hot-mini">🧀 10 ر.س</div>
-                                <div class="hot-mini">🍨 6 ر.س</div>
-                                <div class="hot-mini">🥤 11.95 ر.س</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section>
+  <h2 data-en="Why Alraya?">ليش الراية؟</h2>
+  <p class="sub" data-en="Top offers, lower prices and ready bundles in one place.">لأن الراية يجمع لك أفضل العروض، أقل الأسعار، والتشكيلات الجاهزة في تجربة واحدة بسيطة وواضحة.</p>
+  <div class="list">
+    <div class="faq open"><button aria-expanded="true"><span data-en="How do ready sections help?">كيف تساعدني الأقسام الجاهزة أثناء التسوّق؟</span><b>+</b></button><p data-en="Offers, low prices and ready sections in a simple flow.">نجمع العروض، أقل الأسعار، والأقسام الجاهزة في تجربة واضحة وبسيطة — بدون أي زحمة أو تعقيد.</p></div>
+    <div class="faq"><button aria-expanded="false"><span data-en="How do I find the best deals?">كيف ألقى أفضل العروض في الراية؟</span><b>+</b></button><p data-en="Top deals are highlighted in one place.">يوضّح لك أفضل العروض المتاحة في مكان واحد عشان تلاحظها بسرعة وتستفيد منها بدون بحث طويل.</p></div>
+    <div class="faq"><button aria-expanded="false"><span data-en="How does Alraya help me save?">كيف يساعدني الراية أوفّر كل يوم؟</span><b>+</b></button><p data-en="Clear comparisons show lower prices and better choices.">يخليك تختار بذكاء لأنه يبيّن لك أقل الأسعار وأفضل الخيارات عشان تدفع أقل وبثقة.</p></div>
+    <div class="faq"><button aria-expanded="false"><span data-en="Why is it faster and easier?">ليش التسوّق مع الراية أسرع وأسهل؟</span><b>+</b></button><p data-en="Everything is organized so you finish in minutes.">يرتّب لك كل شيء بشكل واضح وأنيق عشان توصل للي تبيه بسرعة وتخلص تسوّقك خلال دقائق.</p></div>
+  </div>
+  <p class="sub" data-en="Our prices are deals already 🔥">أسعارنا هي أصلاً عروض 🔥</p>
+  <a href="#download" class="btn" data-en="Download the App">تحميل التطبيق</a>
+</section>
+</main>
 
-        <!-- Features -->
-        <section class="section-block">
-            <div class="hero-logo-wrap">
-                <span class="brand-word lg" data-ar="الراية" data-en="Alraya">الراية</span>
-            </div>
+<footer id="download"><div class="wrap">
+  <h2 style="color:#fff" data-en="Alraya">الراية</h2>
+  <p data-en="Lower prices, offers and ready bundles for smarter shopping.">تطبيق متكامل يجمع لك أقل الأسعار، العروض، وتشكيلات جاهزة — عشان تسوّقك يكون أسرع وأوفّر.</p>
+  <div class="cols">
+    <div><h4 data-en="Contact Us">تواصل معنا</h4><a href="mailto:support@alraya.app">support@alraya.app</a><span data-en="Saudi Arabia">المملكة العربية السعودية</span></div>
+    <div><h4 data-en="Get the App">تنزيل تطبيقنا</h4><a href="#" data-en="iOS App">تطبيق الآيفون</a><a href="#" data-en="Android App">تطبيق الأندرويد</a></div>
+  </div>
+  <p data-en="© 2026 Alraya — All rights reserved.">© 2026 الراية — جميع الحقوق محفوظة.</p>
+</div></footer>
 
-            <div class="features-list">
-                <div class="feature-card">
-                    <h3 data-ar="عروض ١+١ مجاناً 🎁" data-en="1+1 Free Deals 🎁">عروض ١+١ مجاناً 🎁</h3>
-                    <p data-ar="اكتشف أفضل العروض المتاحة على المنتجات اليومية، من ١+١ مجاناً إلى الخصومات الواضحة، وكلها في مكان واحد."
-                       data-en="Discover the best daily deals, from 1+1 free to clear discounts, all in one place.">
-                        اكتشف أفضل العروض المتاحة على المنتجات اليومية، من ١+١ مجاناً إلى الخصومات الواضحة، وكلها في مكان واحد.
-                    </p>
-                </div>
+<div id="toast" role="status"></div>
+<button class="fab off" id="up" aria-label="للأعلى">↑</button>
+<button class="fab off" id="cart" aria-label="السلة">🛒<b>0</b></button>
 
-                <div class="feature-card">
-                    <h3 data-ar="بحث وتصفّح بسيط 🔍" data-en="Simple Search & Browse 🔍">بحث وتصفّح بسيط 🔍</h3>
-                    <p data-ar="ابحث عن أي منتج بسرعة، أو تصفّح الأقسام بسهولة بفضل واجهة واضحة تساعدك توصل للي تبيه بدون تعقيد."
-                       data-en="Find any product quickly or browse categories with a clean interface.">
-                        ابحث عن أي منتج بسرعة، أو تصفّح الأقسام بسهولة بفضل واجهة واضحة تساعدك توصل للي تبيه بدون تعقيد.
-                    </p>
-                </div>
+<script>
+const root = document.documentElement;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const t = (ar, en) => root.lang === 'ar' ? ar : en;
 
-                <div class="feature-card">
-                    <h3 data-ar="أقل الأسعار 💸" data-en="Lowest Prices 💸">أقل الأسعار 💸</h3>
-                    <p data-ar="وفّر وقتك وشوف المنتجات اللي تقدّم أقل سعر بكل وضوح، مع عرض الحجم والسعر بطريقة تساعدك تختار بسرعة."
-                       data-en="Save time and spot the lowest unit prices clearly to decide faster.">
-                        وفّر وقتك وشوف المنتجات اللي تقدّم أقل سعر بكل وضوح، مع عرض الحجم والسعر بطريقة تساعدك تختار بسرعة.
-                    </p>
-                </div>
+// اللغة
+$$('[data-en]').forEach(el => el.dataset.ar = el.textContent);
+function setLang(lang) {
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-en]').forEach(el => el.textContent = el.dataset[lang]);
+  $('#lang').textContent = lang === 'ar' ? '🌐 En' : '🌐 Ar';
+  save('lang', lang);
+}
+$('#lang').onclick = () => setLang(t('en', 'ar'));
+if (load('lang') === 'en') setLang('en');
 
-                <div class="feature-card">
-                    <h3 data-ar="اقتراحات تناسبك ✨" data-en="Smart Picks for You ✨">اقتراحات تناسبك ✨</h3>
-                    <p data-ar="نقترح لك منتجات تناسب ذوقك واحتياجك، عشان تختار أسرع وكل ثقة — بدون لف ودوران."
-                       data-en="Personalized recommendations so you can shop faster with confidence.">
-                        نقترح لك منتجات تناسب ذوقك واحتياجك، عشان تختار أسرع وكل ثقة — بدون لف ودوران.
-                    </p>
-                </div>
-            </div>
+// الوضع الليلي
+function setTheme(dark) {
+  root.classList.toggle('dark', dark);
+  $('#theme').textContent = dark ? '☀️' : '🌙';
+}
+setTheme(load('theme') ? load('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+$('#theme').onclick = () => {
+  const dark = !root.classList.contains('dark');
+  setTheme(dark);
+  save('theme', dark ? 'dark' : 'light');
+};
 
-            <div style="margin-top: 22px;">
-                <a href="#download" class="btn-primary" data-ar="تحميل التطبيق" data-en="Download the App">تحميل التطبيق</a>
-            </div>
-        </section>
+// السلة (تجريبية)
+let count = 0, timer;
+function toast(msg) {
+  $('#toast').textContent = msg;
+  $('#toast').classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => $('#toast').classList.remove('show'), 1800);
+}
+$$('.add, .add-hot').forEach(b => b.onclick = () => {
+  $('#cart b').textContent = ++count;
+  $('#cart').classList.remove('off');
+  toast(t('تمت الإضافة للسلة ✓', 'Added to cart ✓'));
+});
+$('#cart').onclick = () => toast(t('في سلتك: ', 'In your cart: ') + count);
 
-        <!-- AI Section -->
-        <section class="section-block">
-            <h2 class="section-title" data-ar="✨ الراية يفهمك ✨" data-en="✨ Alraya Understands You ✨">✨ الراية يفهمك ✨</h2>
-            <p class="section-sub" data-ar="ذكاء الراية هو المساعد الذي يفهم احتياجاتك فوراً، يقترح للمنتجات، ويبسّط تجربة التسوّق بالكامل — بشكل فوري، سلس، وشخصي لكل مستخدم."
-               data-en="Alraya AI understands your needs immediately, suggests products, and simplifies shopping.">
-                ذكاء الراية هو المساعد الذي يفهم احتياجاتك فوراً، يقترح للمنتجات، ويبسّط تجربة التسوّق بالكامل — بشكل فوري، سلس، وشخصي لكل مستخدم.
-            </p>
-            <a href="#download" class="btn-primary" data-ar="تحميل التطبيق" data-en="Download the App">تحميل التطبيق</a>
+// الأسئلة الشائعة
+$$('.faq button').forEach(b => b.onclick = () => {
+  b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'));
+});
 
-            <div class="ai-phones">
-                <div class="phone-frame">
-                    <div class="phone-screen">
-                        <div style="text-align:center; margin-bottom:10px;">
-                            <span class="brand-word" data-ar="الراية" data-en="Alraya">الراية</span>
-                            <div style="font-size:11px; color:#4A6B70; font-weight:700;" data-ar="سعر أقل • قيمة أكثر" data-en="Lower price • More value">سعر أقل • قيمة أكثر</div>
-                        </div>
-                        <div class="chat-bubble" data-ar="أهلاً بك، كيف أقدر أساعدك؟" data-en="Welcome, how can I help?">أهلاً بك، كيف أقدر أساعدك؟</div>
-                    </div>
-                </div>
+// شريط التقدّم وزر الأعلى
+addEventListener('scroll', () => {
+  const max = root.scrollHeight - innerHeight;
+  $('#progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  $('#up').classList.toggle('off', scrollY < 500);
+}, { passive: true });
+$('#up').onclick = () => scrollTo({ top: 0 });
 
-                <div class="phone-frame">
-                    <div class="phone-screen">
-                        <div class="chat-bubble" data-ar="وصفة كبسة دجاج سريعة ولذيذة" data-en="Quick chicken kabsa list">وصفة كبسة دجاج سريعة ولذيذة</div>
-                        <div class="chat-item"><span>🍚 أرز بسمتي</span><span>46.80 ر.س</span></div>
-                        <div class="chat-item"><span>🌿 بهارات كبسة</span><span>5.80 ر.س</span></div>
-                        <div class="chat-item"><span>🧼 صابون يدين</span><span>14.80 ر.س</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="section-block">
-            <h2 class="section-title" data-ar="ليش الراية؟" data-en="Why Alraya?">ليش الراية؟</h2>
-            <p class="section-sub" data-ar="لأن الراية يجمع لك أفضل العروض، أقل الأسعار، والتشكيلات الجاهزة في تجربة واحدة بسيطة وواضحة — تسوّق أسرع، وأسهل، وأوفر."
-               data-en="Because Alraya combines top offers, lower prices, and ready bundles in one simple experience.">
-                لأن الراية يجمع لك أفضل العروض، أقل الأسعار، والتشكيلات الجاهزة في تجربة واحدة بسيطة وواضحة — تسوّق أسرع، وأسهل، وأوفر.
-            </p>
-
-            <div class="faq-list">
-                <div class="faq-item open">
-                    <button class="faq-trigger" onclick="toggleFaq(this)">
-                        <span data-ar="كيف سيساعدني لأقسام الجاهزة أثناء التسوّق؟" data-en="How do ready sections help while shopping?">كيف سيساعدني لأقسام الجاهزة أثناء التسوّق؟</span>
-                        <span>×</span>
-                    </button>
-                    <div class="faq-panel" data-ar="نجمع العروض، أقل الأسعار، والأقسام الجاهزة في تجربة واضحة وبسيطة — بدون أي زحمة أو تعقيد."
-                         data-en="We group offers, low prices, and ready sections in a clear, simple flow.">
-                        نجمع العروض، أقل الأسعار، والأقسام الجاهزة في تجربة واضحة وبسيطة — بدون أي زحمة أو تعقيد.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-trigger" onclick="toggleFaq(this)">
-                        <span data-ar="كيف ألقى أفضل العروض في الراية؟" data-en="How do I find the best deals in Alraya?">كيف ألقى أفضل العروض في الراية؟</span>
-                        <span>+</span>
-                    </button>
-                    <div class="faq-panel" data-ar="يوضّح لك أفضل العروض المتاحة في مكان واحد عشان تلاحظها بسرعة وتستفيد منها بدون بحث طويل."
-                         data-en="Top available deals are highlighted in one place so you never miss them.">
-                        يوضّح لك أفضل العروض المتاحة في مكان واحد عشان تلاحظها بسرعة وتستفيد منها بدون بحث طويل.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-trigger" onclick="toggleFaq(this)">
-                        <span data-ar="كيف يساعدني الراية أوفّر كل يوم؟" data-en="How does Alraya help me save every day?">كيف يساعدني الراية أوفّر كل يوم؟</span>
-                        <span>+</span>
-                    </button>
-                    <div class="faq-panel" data-ar="يخليك تختار بذكاء لأنه يبيّن لك أقل الأسعار وأفضل الخيارات عشان تدفع أقل وبثقة."
-                         data-en="Smart comparisons highlight lower prices and better choices for everyday savings.">
-                        يخليك تختار بذكاء لأنه يبيّن لك أقل الأسعار وأفضل الخيارات عشان تدفع أقل وبثقة.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-trigger" onclick="toggleFaq(this)">
-                        <span data-ar="ليش التسوّق مع الراية أسرع وأسهل؟" data-en="Why is shopping with Alraya faster and easier?">ليش التسوّق مع الراية أسرع وأسهل؟</span>
-                        <span>+</span>
-                    </button>
-                    <div class="faq-panel" data-ar="يرتّب لك كل شيء بشكل واضح وأنيق عشان توصل للي تبيه بسرعة وتخلص تسوّقك خلال دقائق."
-                         data-en="Everything is organized clearly so you find what you need and finish in minutes.">
-                        يرتّب لك كل شيء بشكل واضح وأنيق عشان توصل للي تبيه بسرعة وتخلص تسوّقك خلال دقائق.
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top: 28px;">
-                <span class="brand-word lg" data-ar="الراية" data-en="Alraya">الراية</span>
-                <p style="font-weight:800; color:var(--teal-dark); margin: 8px 0 14px;" data-ar="أسعارنا هي أصلاً عروض 🔥" data-en="Our prices are deals already 🔥">
-                    أسعارنا هي أصلاً عروض 🔥
-                </p>
-                <a href="#download" class="btn-primary" data-ar="تحميل التطبيق" data-en="Download the App">تحميل التطبيق</a>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer id="download">
-        <div class="footer-inner">
-            <span class="brand-word lg light" data-ar="الراية" data-en="Alraya">الراية</span>
-            <p class="footer-desc" data-ar="تطبيق متكامل يجمع لك أقل الأسعار، العروض، وتشكيلات جاهزة في تجربة بسيطة وواضحة — عشان تسوّقك يكون أسرع وأوفّر."
-               data-en="An all-in-one app bringing together lower prices, offers, and ready bundles for faster, smarter shopping.">
-                تطبيق متكامل يجمع لك أقل الأسعار، العروض، وتشكيلات جاهزة في تجربة بسيطة وواضحة — عشان تسوّقك يكون أسرع وأوفّر.
-            </p>
-
-            <a href="#top" class="btn-primary" style="background:#FFFFFF; color:var(--footer-bg); box-shadow:none;"
-               data-ar="تحميل التطبيق" data-en="Download the App">تحميل التطبيق</a>
-
-            <div class="footer-cols">
-                <div>
-                    <h4 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
-                    <a href="mailto:support@alraya.app">support@alraya.app</a>
-                    <a href="#top" data-ar="المملكة العربية السعودية" data-en="Saudi Arabia">المملكة العربية السعودية</a>
-                </div>
-                <div>
-                    <h4 data-ar="تنزيل تطبيقنا" data-en="Get the App">تنزيل تطبيقنا</h4>
-                    <a href="#top" data-ar="تطبيق الآيفون" data-en="iOS App">تطبيق الآيفون</a>
-                    <a href="#top" data-ar="تطبيق الأندرويد" data-en="Android App">تطبيق الأندرويد</a>
-                </div>
-            </div>
-
-            <div class="copyright" data-ar="© 2026 الراية — جميع الحقوق محفوظة." data-en="© 2026 Alraya — All rights reserved.">
-                © 2026 الراية — جميع الحقوق محفوظة.
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function toggleFaq(btn) {
-            const item = btn.parentElement;
-            const isOpen = item.classList.contains('open');
-            item.classList.toggle('open');
-            btn.lastElementChild.textContent = isOpen ? '+' : '×';
-        }
-
-        function addToCart(btn) {
-            const isAr = document.documentElement.lang === 'ar';
-            btn.textContent = isAr ? 'تمت الإضافة ✓' : 'Added ✓';
-            btn.style.background = '#136B75';
-        }
-
-        function toggleLang() {
-            const html = document.documentElement;
-            const isAr = html.lang === 'ar';
-            html.lang = isAr ? 'en' : 'ar';
-            html.dir = isAr ? 'ltr' : 'rtl';
-            document.getElementById('langBtn').textContent = isAr ? '🌐 Ar' : '🌐 En';
-
-            document.querySelectorAll('[data-ar]').forEach(el => {
-                el.textContent = isAr ? el.getAttribute('data-en') : el.getAttribute('data-ar');
-            });
-        }
-   </script>
-<script src="interactive.js"></script>
+// محادثة المساعد تظهر خطوة خطوة
+if ('IntersectionObserver' in window) {
+  const items = $$('#demo .bubble, #demo .item');
+  items.forEach(i => i.classList.add('wait'));
+  new IntersectionObserver((entries, observer) => {
+    if (!entries[0].isIntersecting) return;
+    items.forEach((item, n) => setTimeout(() => item.classList.remove('wait'), n * 500));
+    observer.disconnect();
+  }, { threshold: .3 }).observe($('#demo'));
+}
+</script>
 </body>
 </html>
-// إضافات تفاعلية لموقع الراية. ضعه قبل </body> بعد السكربت الأصلي.
-(() => {
-  const root = document.documentElement;
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const t = (ar, en) => root.lang === 'ar' ? ar : en;
-  const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.head.insertAdjacentHTML('beforeend', `<style>
-  body{overflow-x:clip;transition:background .3s,color .3s}
-  .topbar{position:sticky;top:0;z-index:20;gap:8px;background:var(--bg-mint)}
-  .topbar .brand-logo{margin-inline-end:auto}
-  #progress{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:var(--accent-orange);z-index:30}
-  .fab{position:fixed;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--teal-dark);color:#fff;font-size:21px;cursor:pointer;z-index:25;box-shadow:0 8px 20px #0004;transition:opacity .2s,transform .2s}
-  #cart{inset-inline-end:18px} #up{inset-inline-start:18px}
-  .fab.off{opacity:0;visibility:hidden;transform:translateY(12px)}
-  #cart b{position:absolute;top:-4px;inset-inline-end:-4px;min-width:22px;border-radius:99px;background:var(--accent-orange);font-size:12px}
-  .bump{animation:bump .35s} @keyframes bump{50%{transform:scale(1.2)}}
-  #toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#101820;color:#fff;padding:8px 18px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40;white-space:nowrap}
-  #toast.show{opacity:1}
-  .hot-mini{cursor:pointer;border:0;color:#fff}
-  .faq-item .faq-panel{display:block;max-height:0;overflow:hidden;padding-block:0;border:0;visibility:hidden;transition:.35s}
-  .faq-item.open .faq-panel{max-height:320px;padding-block:14px;visibility:visible}
-  .wait{opacity:0;transform:translateY(10px)} .chat-item,.chat-bubble{transition:.4s}
-  .dark{--bg-mint:#0F2226;--text-dark:#E6F4F5;--text-muted:#A9C8CC;--teal-dark:#63CBD6}
-  .dark :is(.pill,.feature-card,.faq-panel,.chat-bubble,.chat-item,.lang-btn){background:#18343A;border-color:#28494F;color:var(--text-dark)}
-  .dark .phone-screen,.dark .phone-top,.dark .deal-banner{background:#142C31;border-color:#28494F}
-  .dark .phone-search{background:#1D3A40;color:#A9C8CC}
-  :focus-visible{outline:3px solid var(--accent-gold);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-  </style>`);
-
-  document.body.insertAdjacentHTML('beforeend', `<div id="progress"></div><div id="toast" role="status"></div>
-  <button class="fab off" id="up" aria-label="للأعلى">↑</button>
-  <button class="fab off" id="cart" aria-label="السلة">🛒<b>0</b></button>`);
-
-  // الوضع الليلي
-  $('#langBtn').insertAdjacentHTML('beforebegin', '<button class="lang-btn" id="theme" aria-label="الوضع الليلي"></button>');
-  const theme = dark => { root.classList.toggle('dark', dark); $('#theme').textContent = dark ? '☀️' : '🌙'; };
-  theme(load('theme') ? load('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
-  $('#theme').onclick = () => { const d = !root.classList.contains('dark'); theme(d); save('theme', d ? 'dark' : 'light'); };
-
-  // تذكّر اللغة
-  if (load('lang') === 'en' && root.lang === 'ar') toggleLang();
-  $('#langBtn').addEventListener('click', () => save('lang', root.lang));
-
-  // السلة (تجريبية)
-  let count = 0, timer;
-  const toast = msg => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => el.classList.remove('show'), 1800); };
-  const add = () => {
-    const c = $('#cart'); c.querySelector('b').textContent = ++count;
-    c.classList.remove('off', 'bump'); void c.offsetWidth; c.classList.add('bump');
-    toast(t('تمت الإضافة للسلة ✓', 'Added to cart ✓'));
-  };
-  $$('.add-btn').forEach(b => b.addEventListener('click', add));
-  $$('.hot-mini').forEach(m => { m.tabIndex = 0; m.setAttribute('role', 'button'); m.onclick = add; m.onkeydown = e => { if (e.key === 'Enter') add(); }; });
-  $('#cart').onclick = () => toast(t(`في سلتك ${count} — كمّل من التطبيق`, `${count} in cart — continue in the app`));
-
-  // شريط التقدّم وزر الأعلى
-  const onScroll = () => {
-    const max = root.scrollHeight - innerHeight;
-    $('#progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-    $('#up').classList.toggle('off', scrollY < 500);
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  $('#up').onclick = () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
-
-  // محادثة المساعد تظهر خطوة خطوة
-  const demo = $('.ai-phones');
-  if (demo && !calm && 'IntersectionObserver' in window) {
-    const items = [...demo.querySelectorAll('.chat-bubble,.chat-item')];
-    items.forEach(i => i.classList.add('wait'));
-    new IntersectionObserver((e, o) => {
-      if (!e[0].isIntersecting) return;
-      items.forEach((i, n) => setTimeout(() => i.classList.remove('wait'), n * 600));
-      o.disconnect();
-    }, { threshold: .4 }).observe(demo);
-  }
-})();
